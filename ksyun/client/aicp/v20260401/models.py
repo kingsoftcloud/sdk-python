@@ -47,6 +47,8 @@ class CreateSandboxTemplateRequest(AbstractModel):
         :type PathPrefix: Object
         :param InstanceQuota: 单模板沙箱实例上限，最小0，不传时动态分配，最大10
         :type PathPrefix: Int
+        :param RuntimeBackend: 沙箱运行时后端类型。可选值KCI/MicroVM
+        :type PathPrefix: String
         """
         self.TemplateName = None
         self.Description = None
@@ -68,6 +70,7 @@ class CreateSandboxTemplateRequest(AbstractModel):
         self.KecConfig = None
         self.PreheatConfig = None
         self.InstanceQuota = None
+        self.RuntimeBackend = None
 
     def _deserialize(self, params):
         if params.get("TemplateName"):
@@ -110,6 +113,8 @@ class CreateSandboxTemplateRequest(AbstractModel):
             self.PreheatConfig = params.get("PreheatConfig")
         if params.get("InstanceQuota"):
             self.InstanceQuota = params.get("InstanceQuota")
+        if params.get("RuntimeBackend"):
+            self.RuntimeBackend = params.get("RuntimeBackend")
 
 
 class UpdateSandboxTemplateRequest(AbstractModel):
@@ -301,11 +306,14 @@ class GetSandboxInstanceListRequest(AbstractModel):
         :param PageSize: 每页条数，默认10，最小1，最大100
 
         :type PathPrefix: Int
+        :param RuntimeBackend: 运行时后端过滤，可选值：KCI、MicroVM
+        :type PathPrefix: String
         """
         self.TemplateId = None
         self.TemplateName = None
         self.PageNum = None
         self.PageSize = None
+        self.RuntimeBackend = None
 
     def _deserialize(self, params):
         if params.get("TemplateId"):
@@ -316,6 +324,8 @@ class GetSandboxInstanceListRequest(AbstractModel):
             self.PageNum = params.get("PageNum")
         if params.get("PageSize"):
             self.PageSize = params.get("PageSize")
+        if params.get("RuntimeBackend"):
+            self.RuntimeBackend = params.get("RuntimeBackend")
 
 
 class GetSandboxTemplateListRequest(AbstractModel):
@@ -332,11 +342,14 @@ class GetSandboxTemplateListRequest(AbstractModel):
         :type PathPrefix: Int
         :param PageSize: 每页条数，默认10，最小1，最大100
         :type PathPrefix: Int
+        :param RuntimeBackend: 沙箱运行时后端，可选值：KCI/MicroVM
+        :type PathPrefix: String
         """
         self.TemplateType = None
         self.TemplateName = None
         self.PageNum = None
         self.PageSize = None
+        self.RuntimeBackend = None
 
     def _deserialize(self, params):
         if params.get("TemplateType"):
@@ -347,6 +360,8 @@ class GetSandboxTemplateListRequest(AbstractModel):
             self.PageNum = params.get("PageNum")
         if params.get("PageSize"):
             self.PageSize = params.get("PageSize")
+        if params.get("RuntimeBackend"):
+            self.RuntimeBackend = params.get("RuntimeBackend")
 
 
 class StartSandboxInstanceRequest(AbstractModel):
@@ -538,6 +553,143 @@ class DeleteImageCacheRequest(AbstractModel):
     def _deserialize(self, params):
         if params.get("ImageCacheId"):
             self.ImageCacheId = params.get("ImageCacheId")
+
+
+class CreateSandboxSnapshotRequest(AbstractModel):
+    """CreateSandboxSnapshot请求参数结构体
+    """
+
+    def __init__(self):
+        r"""基于沙箱实例创建快照
+        :param InstanceId: 
+        :type PathPrefix: String
+        :param InstanceQuota: 
+        :type PathPrefix: Int
+        """
+        self.InstanceId = None
+        self.InstanceQuota = None
+
+    def _deserialize(self, params):
+        if params.get("InstanceId"):
+            self.InstanceId = params.get("InstanceId")
+        if params.get("InstanceQuota"):
+            self.InstanceQuota = params.get("InstanceQuota")
+
+
+class DeleteSandboxSnapshotRequest(AbstractModel):
+    """DeleteSandboxSnapshot请求参数结构体
+    """
+
+    def __init__(self):
+        r"""删除沙箱快照
+        :param SnapshotId: 
+        :type PathPrefix: String
+        """
+        self.SnapshotId = None
+
+    def _deserialize(self, params):
+        if params.get("SnapshotId"):
+            self.SnapshotId = params.get("SnapshotId")
+
+
+class UpdateSandboxSnapshotRequest(AbstractModel):
+    """UpdateSandboxSnapshot请求参数结构体
+    """
+
+    def __init__(self):
+        r"""修改快照信息
+        :param SnapshotId: 
+        :type PathPrefix: String
+        :param InstanceQuota: 
+        :type PathPrefix: Int
+        """
+        self.SnapshotId = None
+        self.InstanceQuota = None
+
+    def _deserialize(self, params):
+        if params.get("SnapshotId"):
+            self.SnapshotId = params.get("SnapshotId")
+        if params.get("InstanceQuota"):
+            self.InstanceQuota = params.get("InstanceQuota")
+
+
+class GetSnapshotSourceInstanceRequest(AbstractModel):
+    """GetSnapshotSourceInstance请求参数结构体
+    """
+
+    def __init__(self):
+        r"""查询快照原实例
+        :param SnapshotId: 
+        :type PathPrefix: String
+        """
+        self.SnapshotId = None
+
+    def _deserialize(self, params):
+        if params.get("SnapshotId"):
+            self.SnapshotId = params.get("SnapshotId")
+
+
+class StartSandboxInstanceSnapshotRequest(AbstractModel):
+    """StartSandboxInstanceSnapshot请求参数结构体
+    """
+
+    def __init__(self):
+        r"""基于快照启动沙箱实例
+        :param SnapshotId: 快照 ID
+        :type PathPrefix: String
+        :param Timeout: 存活时间（秒），默认 3600，范围 60-86400
+        :type PathPrefix: Int
+        :param Envs: 
+        :type PathPrefix: Array
+        """
+        self.SnapshotId = None
+        self.Timeout = None
+        self.Envs = None
+
+    def _deserialize(self, params):
+        if params.get("SnapshotId"):
+            self.SnapshotId = params.get("SnapshotId")
+        if params.get("Timeout"):
+            self.Timeout = params.get("Timeout")
+        if params.get("Envs"):
+            self.Envs = params.get("Envs")
+
+
+class PauseSandboxInstanceRequest(AbstractModel):
+    """PauseSandboxInstance请求参数结构体
+    """
+
+    def __init__(self):
+        r"""暂停沙箱实例
+        :param InstanceId: 
+        :type PathPrefix: String
+        """
+        self.InstanceId = None
+
+    def _deserialize(self, params):
+        if params.get("InstanceId"):
+            self.InstanceId = params.get("InstanceId")
+
+
+class ResumeSandboxInstanceRequest(AbstractModel):
+    """ResumeSandboxInstance请求参数结构体
+    """
+
+    def __init__(self):
+        r"""恢复沙箱实例
+        :param InstanceId: 
+        :type PathPrefix: String
+        :param Timeout: 
+        :type PathPrefix: Int
+        """
+        self.InstanceId = None
+        self.Timeout = None
+
+    def _deserialize(self, params):
+        if params.get("InstanceId"):
+            self.InstanceId = params.get("InstanceId")
+        if params.get("Timeout"):
+            self.Timeout = params.get("Timeout")
 
 
 class CreateSandboxInstanceCommitRequest(AbstractModel):

@@ -807,6 +807,10 @@ class CreateMcpServerRequest(AbstractModel):
         :type PathPrefix: String
         :param McpType: MCP类型：Proxy / HttpToMcp / ProxyRuntime）
         :type PathPrefix: String
+        :param AccessType: 网络访问类型：仅公网 / 仅内网 / 公网+内网；默认 Public 走公网原逻辑
+        :type PathPrefix: String
+        :param NetworkConfig: 内网 VPC 互访网络配置
+        :type PathPrefix: Object
         """
         self.McpServerName = None
         self.McpServerNameEn = None
@@ -822,6 +826,8 @@ class CreateMcpServerRequest(AbstractModel):
         self.McpRuntimeConfig = None
         self.HttpApiConfig = None
         self.McpType = None
+        self.AccessType = None
+        self.NetworkConfig = None
 
     def _deserialize(self, params):
         if params.get("McpServerName"):
@@ -852,6 +858,10 @@ class CreateMcpServerRequest(AbstractModel):
             self.HttpApiConfig = params.get("HttpApiConfig")
         if params.get("McpType"):
             self.McpType = params.get("McpType")
+        if params.get("AccessType"):
+            self.AccessType = params.get("AccessType")
+        if params.get("NetworkConfig"):
+            self.NetworkConfig = params.get("NetworkConfig")
 
 
 class DescribeMcpServersRequest(AbstractModel):
@@ -1974,5 +1984,226 @@ class BatchModifyStructuredDataRequest(AbstractModel):
             self.DocumentId = params.get("DocumentId")
         if params.get("Items"):
             self.Items = params.get("Items")
+
+
+class DescribeMemorySummaryStatsRequest(AbstractModel):
+    """DescribeMemorySummaryStats请求参数结构体
+    """
+
+    def __init__(self):
+        r"""查询用户 Artifact 统计
+        :param MemoryCollectionId: 记忆库 ID
+        :type PathPrefix: String
+        :param MemoryUserId: 用户 ID
+        :type PathPrefix: String
+        """
+        self.MemoryCollectionId = None
+        self.MemoryUserId = None
+
+    def _deserialize(self, params):
+        if params.get("MemoryCollectionId"):
+            self.MemoryCollectionId = params.get("MemoryCollectionId")
+        if params.get("MemoryUserId"):
+            self.MemoryUserId = params.get("MemoryUserId")
+
+
+class ListMemorySummaryUsersRequest(AbstractModel):
+    """ListMemorySummaryUsers请求参数结构体
+    """
+
+    def __init__(self):
+        r"""记忆摘要用户列表
+        :param MemoryCollectionId: 记忆库 ID
+        :type PathPrefix: String
+        :param UserIdKeyword: 用户 ID 
+        :type PathPrefix: String
+        :param SortBy: 排序字段：artifact_count | updated_at
+        :type PathPrefix: String
+        :param SortOrder: 排序方向：asc | desc
+        :type PathPrefix: String
+        :param Page: 页码
+        :type PathPrefix: Int
+        :param PageSize: 每页数量
+        :type PathPrefix: Int
+        """
+        self.MemoryCollectionId = None
+        self.UserIdKeyword = None
+        self.SortBy = None
+        self.SortOrder = None
+        self.Page = None
+        self.PageSize = None
+
+    def _deserialize(self, params):
+        if params.get("MemoryCollectionId"):
+            self.MemoryCollectionId = params.get("MemoryCollectionId")
+        if params.get("UserIdKeyword"):
+            self.UserIdKeyword = params.get("UserIdKeyword")
+        if params.get("SortBy"):
+            self.SortBy = params.get("SortBy")
+        if params.get("SortOrder"):
+            self.SortOrder = params.get("SortOrder")
+        if params.get("Page"):
+            self.Page = params.get("Page")
+        if params.get("PageSize"):
+            self.PageSize = params.get("PageSize")
+
+
+class DescribeMemorySummaryArtifactFieldsRequest(AbstractModel):
+    """DescribeMemorySummaryArtifactFields请求参数结构体
+    """
+
+    def __init__(self):
+        r"""查询 Definition 字段元数据
+        :param MemoryCollectionId: 记忆库 ID
+        :type PathPrefix: String
+        :param Kind: 模块类型
+        :type PathPrefix: String
+        :param DefinitionKey: Definition 唯一标识
+        :type PathPrefix: String
+        """
+        self.MemoryCollectionId = None
+        self.Kind = None
+        self.DefinitionKey = None
+
+    def _deserialize(self, params):
+        if params.get("MemoryCollectionId"):
+            self.MemoryCollectionId = params.get("MemoryCollectionId")
+        if params.get("Kind"):
+            self.Kind = params.get("Kind")
+        if params.get("DefinitionKey"):
+            self.DefinitionKey = params.get("DefinitionKey")
+
+
+class DescribeMemorySummaryArtifactsRequest(AbstractModel):
+    """DescribeMemorySummaryArtifacts请求参数结构体
+    """
+
+    def __init__(self):
+        r"""查询制品实例列表
+        :param MemoryCollectionId: 记忆库 ID
+        :type PathPrefix: String
+        :param MemoryUserId: 用户 ID
+        :type PathPrefix: String
+        :param Kind: 模块类型
+        :type PathPrefix: String
+        :param DefinitionKey: Definition 精确匹配
+        :type PathPrefix: String
+        :param Page: 页码
+        :type PathPrefix: Int
+        :param PageSize: 每页数量
+        :type PathPrefix: Int
+        """
+        self.MemoryCollectionId = None
+        self.MemoryUserId = None
+        self.Kind = None
+        self.DefinitionKey = None
+        self.Page = None
+        self.PageSize = None
+
+    def _deserialize(self, params):
+        if params.get("MemoryCollectionId"):
+            self.MemoryCollectionId = params.get("MemoryCollectionId")
+        if params.get("MemoryUserId"):
+            self.MemoryUserId = params.get("MemoryUserId")
+        if params.get("Kind"):
+            self.Kind = params.get("Kind")
+        if params.get("DefinitionKey"):
+            self.DefinitionKey = params.get("DefinitionKey")
+        if params.get("Page"):
+            self.Page = params.get("Page")
+        if params.get("PageSize"):
+            self.PageSize = params.get("PageSize")
+
+
+class DescribeMemorySummaryRequest(AbstractModel):
+    """DescribeMemorySummary请求参数结构体
+    """
+
+    def __init__(self):
+        r"""查询用户聚合摘要
+        :param MemoryCollectionId: 记忆库 ID
+        :type PathPrefix: String
+        :param MemoryUserId: 用户 ID
+        :type PathPrefix: String
+        :param Kind: 模块过滤：`profile` \| `insight` \| `foresight` \| `skill`，不传返回全部
+        :type PathPrefix: String
+        :param DefinitionKey: Definition 精确过滤
+        :type PathPrefix: String
+        """
+        self.MemoryCollectionId = None
+        self.MemoryUserId = None
+        self.Kind = None
+        self.DefinitionKey = None
+
+    def _deserialize(self, params):
+        if params.get("MemoryCollectionId"):
+            self.MemoryCollectionId = params.get("MemoryCollectionId")
+        if params.get("MemoryUserId"):
+            self.MemoryUserId = params.get("MemoryUserId")
+        if params.get("Kind"):
+            self.Kind = params.get("Kind")
+        if params.get("DefinitionKey"):
+            self.DefinitionKey = params.get("DefinitionKey")
+
+
+class ImportKcbaseDocumentsRequest(AbstractModel):
+    """ImportKcbaseDocuments请求参数结构体
+    """
+
+    def __init__(self):
+        r"""导入Kcbase文档
+        :param DatasetId: 
+        :type PathPrefix: String
+        :param SourceType: 
+        :type PathPrefix: String
+        :param Ks3Paths: 
+        :type PathPrefix: Array
+        :param Ks3Files: 
+        :type PathPrefix: Array
+        :param WpsFiles: 
+        :type PathPrefix: Array
+        :param WpsUrls: 
+        :type PathPrefix: Array
+        :param Publinks: 
+        :type PathPrefix: Array
+        :param Ks3Credential: 
+        :type PathPrefix: Object
+        :param ParserId: 
+        :type PathPrefix: String
+        :param SecurityProcessingEnabled: 
+        :type PathPrefix: Boolean
+        """
+        self.DatasetId = None
+        self.SourceType = None
+        self.Ks3Paths = None
+        self.Ks3Files = None
+        self.WpsFiles = None
+        self.WpsUrls = None
+        self.Publinks = None
+        self.Ks3Credential = None
+        self.ParserId = None
+        self.SecurityProcessingEnabled = None
+
+    def _deserialize(self, params):
+        if params.get("DatasetId"):
+            self.DatasetId = params.get("DatasetId")
+        if params.get("SourceType"):
+            self.SourceType = params.get("SourceType")
+        if params.get("Ks3Paths"):
+            self.Ks3Paths = params.get("Ks3Paths")
+        if params.get("Ks3Files"):
+            self.Ks3Files = params.get("Ks3Files")
+        if params.get("WpsFiles"):
+            self.WpsFiles = params.get("WpsFiles")
+        if params.get("WpsUrls"):
+            self.WpsUrls = params.get("WpsUrls")
+        if params.get("Publinks"):
+            self.Publinks = params.get("Publinks")
+        if params.get("Ks3Credential"):
+            self.Ks3Credential = params.get("Ks3Credential")
+        if params.get("ParserId"):
+            self.ParserId = params.get("ParserId")
+        if params.get("SecurityProcessingEnabled"):
+            self.SecurityProcessingEnabled = params.get("SecurityProcessingEnabled")
 
 

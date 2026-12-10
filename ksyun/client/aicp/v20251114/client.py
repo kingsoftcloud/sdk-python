@@ -1580,3 +1580,141 @@ class AicpClient(AbstractClient):
                 raise KsyunSDKException(message=str(e))
 
 
+    def DescribeMemorySummaryStats(self, request):
+        """查询用户 Artifact 统计
+        :param request: Request instance for DescribeMemorySummaryStats.
+        :type request: :class:`ksyun.client.aicp.v20251114.models.DescribeMemorySummaryStatsRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("DescribeMemorySummaryStats", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
+    def ListMemorySummaryUsers(self, request):
+        """记忆摘要用户列表
+        :param request: Request instance for ListMemorySummaryUsers.
+        :type request: :class:`ksyun.client.aicp.v20251114.models.ListMemorySummaryUsersRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("ListMemorySummaryUsers", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
+    def DescribeMemorySummaryArtifactFields(self, request):
+        """查询 Definition 字段元数据
+        :param request: Request instance for DescribeMemorySummaryArtifactFields.
+        :type request: :class:`ksyun.client.aicp.v20251114.models.DescribeMemorySummaryArtifactFieldsRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("DescribeMemorySummaryArtifactFields", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
+    def DescribeMemorySummaryArtifacts(self, request):
+        """查询制品实例列表
+        :param request: Request instance for DescribeMemorySummaryArtifacts.
+        :type request: :class:`ksyun.client.aicp.v20251114.models.DescribeMemorySummaryArtifactsRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("DescribeMemorySummaryArtifacts", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
+    def DescribeMemorySummary(self, request):
+        """查询用户聚合摘要
+        :param request: Request instance for DescribeMemorySummary.
+        :type request: :class:`ksyun.client.aicp.v20251114.models.DescribeMemorySummaryRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("DescribeMemorySummary", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
+    def ImportKcbaseDocuments(self, request):
+        """导入Kcbase文档
+        :param request: Request instance for ImportKcbaseDocuments.
+        :type request: :class:`ksyun.client.aicp.v20251114.models.ImportKcbaseDocumentsRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("ImportKcbaseDocuments", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+

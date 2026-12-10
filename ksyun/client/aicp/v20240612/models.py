@@ -38,6 +38,10 @@ class CreateResourcePoolRequest(AbstractModel):
         :type PathPrefix: String
         :param VolumeQuota: 资源组云盘配额（Gi），范围[20, 10000000]，EnableVolume为true时必填
         :type PathPrefix: Int
+        :param KceVersion: 容器版本，有效值：
+ - v1 (1.0版本)
+ - v2 (2.0版本)
+        :type PathPrefix: String
         """
         self.ResourcePoolName = None
         self.Description = None
@@ -54,6 +58,7 @@ class CreateResourcePoolRequest(AbstractModel):
         self.VolumeChargeType = None
         self.ProjectId = None
         self.VolumeQuota = None
+        self.KceVersion = None
 
     def _deserialize(self, params):
         if params.get("ResourcePoolName"):
@@ -86,6 +91,8 @@ class CreateResourcePoolRequest(AbstractModel):
             self.ProjectId = params.get("ProjectId")
         if params.get("VolumeQuota"):
             self.VolumeQuota = params.get("VolumeQuota")
+        if params.get("KceVersion"):
+            self.KceVersion = params.get("KceVersion")
 
 
 class CreateStorageConfigRequest(AbstractModel):
@@ -555,6 +562,11 @@ class DescribeNotebooksRequest(AbstractModel):
         :type PathPrefix: String
         :param EnableVolume: 是否支持挂载云盘
         :type PathPrefix: Boolean
+        :param Scope: 任务范围，有效值：
+- undeleted，未删除任务
+- deleted，已删除任务
+- all，全量任务
+        :type PathPrefix: String
         """
         self.NotebookId = None
         self.Name = None
@@ -563,6 +575,7 @@ class DescribeNotebooksRequest(AbstractModel):
         self.Filter = None
         self.QueueId = None
         self.EnableVolume = None
+        self.Scope = None
 
     def _deserialize(self, params):
         if params.get("NotebookId"):
@@ -579,6 +592,8 @@ class DescribeNotebooksRequest(AbstractModel):
             self.QueueId = params.get("QueueId")
         if params.get("EnableVolume"):
             self.EnableVolume = params.get("EnableVolume")
+        if params.get("Scope"):
+            self.Scope = params.get("Scope")
 
 
 class CreateNotebookRequest(AbstractModel):
@@ -2298,6 +2313,11 @@ class DescribeInferencesRequest(AbstractModel):
         :type PathPrefix: Filter
         :param Filter: 筛选Filter
         :type PathPrefix: Filter
+        :param Scope: 任务范围，有效值：
+- undeleted，未删除任务
+- deleted，已删除任务
+- all，全量任务
+        :type PathPrefix: String
         :param PageSize: 单次调用可返回的最大条目数量
         :type PathPrefix: Int
         :param Page: 页码
@@ -2305,6 +2325,7 @@ class DescribeInferencesRequest(AbstractModel):
         """
         self.InferenceId = None
         self.Filter = None
+        self.Scope = None
         self.PageSize = None
         self.Page = None
 
@@ -2313,6 +2334,8 @@ class DescribeInferencesRequest(AbstractModel):
             self.InferenceId = params.get("InferenceId")
         if params.get("Filter"):
             self.Filter = params.get("Filter")
+        if params.get("Scope"):
+            self.Scope = params.get("Scope")
         if params.get("PageSize"):
             self.PageSize = params.get("PageSize")
         if params.get("Page"):
@@ -4451,7 +4474,7 @@ class ModifyAccessGroupMemberRoleRequest(AbstractModel):
         r"""修改权限组成员角色
         :param AccessGroupId: 权限组ID，36位
         :type PathPrefix: String
-        :param UserId: 目标子账号ID
+        :param KsyunUserId: 目标子账号ID
         :type PathPrefix: String
         :param Permission: 新角色，枚举值：
 - writer，管理员
@@ -4459,14 +4482,14 @@ class ModifyAccessGroupMemberRoleRequest(AbstractModel):
         :type PathPrefix: String
         """
         self.AccessGroupId = None
-        self.UserId = None
+        self.KsyunUserId = None
         self.Permission = None
 
     def _deserialize(self, params):
         if params.get("AccessGroupId"):
             self.AccessGroupId = params.get("AccessGroupId")
-        if params.get("UserId"):
-            self.UserId = params.get("UserId")
+        if params.get("KsyunUserId"):
+            self.KsyunUserId = params.get("KsyunUserId")
         if params.get("Permission"):
             self.Permission = params.get("Permission")
 
@@ -4727,16 +4750,11 @@ class AddStorageConfigAccessRequest(AbstractModel):
         :type PathPrefix: String
         :param SharedGroupId: 要添加的权限组ID
         :type PathPrefix: String
-        :param Permission: 权限类型
-KPFS存储配置权限枚举值：
+        :param Permission: 存储配置权限枚举值：
 - writer_mnt_w 管理员（读写）
 - writer 管理员（只读）
 - reader_mnt_w 普通成员（读写）
 - reader普通成员（只读）
-
-KS3存储配置权限枚举值：
-- writer 管理员
-- reader普通成员
         :type PathPrefix: String
         """
         self.StorageConfigId = None
@@ -4767,16 +4785,11 @@ class ModifyStorageConfigAccessRoleRequest(AbstractModel):
         :type PathPrefix: String
         :param SharedGroupId: 要移除权限的权限组ID
         :type PathPrefix: String
-        :param Permission: 权限类型
-KPFS存储配置权限枚举值：
+        :param Permission: 存储配置权限枚举值：
 - writer_mnt_w 管理员（读写）
 - writer 管理员（只读）
 - reader_mnt_w 普通成员（读写）
 - reader普通成员（只读）
-
-KS3存储配置权限枚举值：
-- writer 管理员
-- reader普通成员
         :type PathPrefix: String
         """
         self.StorageConfigId = None
@@ -5090,6 +5103,39 @@ class ListComponentStatsRequest(AbstractModel):
 
     def __init__(self):
         r"""获取组件Stats
+        """
+
+    def _deserialize(self, params):
+        return
+
+
+class BatchModifyQueueUserQuotaRequest(AbstractModel):
+    """BatchModifyQueueUserQuota请求参数结构体
+    """
+
+    def __init__(self):
+        r"""批量编辑队列用户用量上限
+        :param QueueId: 队列Id
+        :type PathPrefix: String
+        :param QuotaItems: 配置项列表
+        :type PathPrefix: Array
+        """
+        self.QueueId = None
+        self.QuotaItems = None
+
+    def _deserialize(self, params):
+        if params.get("QueueId"):
+            self.QueueId = params.get("QueueId")
+        if params.get("QuotaItems"):
+            self.QuotaItems = params.get("QuotaItems")
+
+
+class GetKsxcConnectionRequest(AbstractModel):
+    """GetKsxcConnection请求参数结构体
+    """
+
+    def __init__(self):
+        r"""查询当前用户的绑定状态
         """
 
     def _deserialize(self, params):

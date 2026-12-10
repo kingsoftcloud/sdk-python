@@ -27,8 +27,6 @@ class CreateTrainJobRequest(AbstractModel):
         :type PathPrefix: String
         :param AccessType: 权限配置-可见范围
         :type PathPrefix: String
-        :param SelfHealing: 故障自愈
-        :type PathPrefix: Boolean
         :param MaxRuntimeHour: 最长运行时长(小时)
         :type PathPrefix: Long
         :param JobRunOnCPU: 仅调度到CPU节点。当GPUNumber为空或值为0时，此值有效
@@ -53,6 +51,10 @@ class CreateTrainJobRequest(AbstractModel):
         :type PathPrefix: Boolean
         :param EnableRDMADepsCheck: 是否开启RDMA依赖包检测（只对pytorch框架生效）
         :type PathPrefix: Boolean
+        :param SelfHealing: 故障自愈
+        :type PathPrefix: Boolean
+        :param SelfHealingConfigs: 故障处理配置
+        :type PathPrefix: Object
         """
         self.TrainJobName = None
         self.Description = None
@@ -61,7 +63,6 @@ class CreateTrainJobRequest(AbstractModel):
         self.QueueName = None
         self.Framework = None
         self.AccessType = None
-        self.SelfHealing = None
         self.MaxRuntimeHour = None
         self.JobRunOnCPU = None
         self.SupportTensorboard = None
@@ -74,6 +75,8 @@ class CreateTrainJobRequest(AbstractModel):
         self.EntryPointCommand = None
         self.UseIdleResource = None
         self.EnableRDMADepsCheck = None
+        self.SelfHealing = None
+        self.SelfHealingConfigs = None
 
     def _deserialize(self, params):
         if params.get("TrainJobName"):
@@ -90,8 +93,6 @@ class CreateTrainJobRequest(AbstractModel):
             self.Framework = params.get("Framework")
         if params.get("AccessType"):
             self.AccessType = params.get("AccessType")
-        if params.get("SelfHealing"):
-            self.SelfHealing = params.get("SelfHealing")
         if params.get("MaxRuntimeHour"):
             self.MaxRuntimeHour = params.get("MaxRuntimeHour")
         if params.get("JobRunOnCPU"):
@@ -116,6 +117,10 @@ class CreateTrainJobRequest(AbstractModel):
             self.UseIdleResource = params.get("UseIdleResource")
         if params.get("EnableRDMADepsCheck"):
             self.EnableRDMADepsCheck = params.get("EnableRDMADepsCheck")
+        if params.get("SelfHealing"):
+            self.SelfHealing = params.get("SelfHealing")
+        if params.get("SelfHealingConfigs"):
+            self.SelfHealingConfigs = params.get("SelfHealingConfigs")
 
 
 class DescribeTrainJobsRequest(AbstractModel):
@@ -144,6 +149,11 @@ class DescribeTrainJobsRequest(AbstractModel):
         :type PathPrefix: String
         :param Sort: 排序方式
         :type PathPrefix: String
+        :param Scope: 任务范围，有效值：
+- undeleted，未删除任务
+- deleted，已删除任务
+- all，全量任务
+        :type PathPrefix: String
         """
         self.TrainJobId = None
         self.Filter = None
@@ -155,6 +165,7 @@ class DescribeTrainJobsRequest(AbstractModel):
         self.UseIdleResource = None
         self.SortKey = None
         self.Sort = None
+        self.Scope = None
 
     def _deserialize(self, params):
         if params.get("TrainJobId"):
@@ -177,6 +188,8 @@ class DescribeTrainJobsRequest(AbstractModel):
             self.SortKey = params.get("SortKey")
         if params.get("Sort"):
             self.Sort = params.get("Sort")
+        if params.get("Scope"):
+            self.Scope = params.get("Scope")
 
 
 class ModifyModelAccessRequest(AbstractModel):

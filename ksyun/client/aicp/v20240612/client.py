@@ -3051,7 +3051,7 @@ class AicpClient(AbstractClient):
         """
         try:
             params = request._serialize()
-            body = self.call_judge("ModifyAccessGroupMemberRole", params, "application/x-www-form-urlencoded")
+            body = self.call_judge("ModifyAccessGroupMemberRole", params, "application/json")
             response = json.loads(body)
             if "Error" not in response:
                 return body
@@ -3535,6 +3535,52 @@ class AicpClient(AbstractClient):
         try:
             params = request._serialize()
             body = self.call_judge("ListComponentStats", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
+    def BatchModifyQueueUserQuota(self, request):
+        """批量编辑队列用户用量上限
+        :param request: Request instance for BatchModifyQueueUserQuota.
+        :type request: :class:`ksyun.client.aicp.v20240612.models.BatchModifyQueueUserQuotaRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("BatchModifyQueueUserQuota", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
+    def GetKsxcConnection(self, request):
+        """查询当前用户的绑定状态
+        :param request: Request instance for GetKsxcConnection.
+        :type request: :class:`ksyun.client.aicp.v20240612.models.GetKsxcConnectionRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("GetKsxcConnection", params, "application/x-www-form-urlencoded")
             response = json.loads(body)
             if "Error" not in response:
                 return body

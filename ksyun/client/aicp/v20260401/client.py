@@ -330,6 +330,167 @@ class AicpClient(AbstractClient):
                 raise KsyunSDKException(message=str(e))
 
 
+    def CreateSandboxSnapshot(self, request):
+        """基于沙箱实例创建快照
+        :param request: Request instance for CreateSandboxSnapshot.
+        :type request: :class:`ksyun.client.aicp.v20260401.models.CreateSandboxSnapshotRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("CreateSandboxSnapshot", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
+    def DeleteSandboxSnapshot(self, request):
+        """删除沙箱快照
+        :param request: Request instance for DeleteSandboxSnapshot.
+        :type request: :class:`ksyun.client.aicp.v20260401.models.DeleteSandboxSnapshotRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("DeleteSandboxSnapshot", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
+    def UpdateSandboxSnapshot(self, request):
+        """修改快照信息
+        :param request: Request instance for UpdateSandboxSnapshot.
+        :type request: :class:`ksyun.client.aicp.v20260401.models.UpdateSandboxSnapshotRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("UpdateSandboxSnapshot", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
+    def GetSnapshotSourceInstance(self, request):
+        """查询快照原实例
+        :param request: Request instance for GetSnapshotSourceInstance.
+        :type request: :class:`ksyun.client.aicp.v20260401.models.GetSnapshotSourceInstanceRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("GetSnapshotSourceInstance", params, "application/x-www-form-urlencoded")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
+    def StartSandboxInstanceSnapshot(self, request):
+        """基于快照启动沙箱实例
+        :param request: Request instance for StartSandboxInstanceSnapshot.
+        :type request: :class:`ksyun.client.aicp.v20260401.models.StartSandboxInstanceSnapshotRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("StartSandboxInstanceSnapshot", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
+    def PauseSandboxInstance(self, request):
+        """暂停沙箱实例
+        :param request: Request instance for PauseSandboxInstance.
+        :type request: :class:`ksyun.client.aicp.v20260401.models.PauseSandboxInstanceRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("PauseSandboxInstance", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
+    def ResumeSandboxInstance(self, request):
+        """恢复沙箱实例
+        :param request: Request instance for ResumeSandboxInstance.
+        :type request: :class:`ksyun.client.aicp.v20260401.models.ResumeSandboxInstanceRequest`
+        """
+        try:
+            params = request._serialize()
+            body = self.call_judge("ResumeSandboxInstance", params, "application/json")
+            response = json.loads(body)
+            if "Error" not in response:
+                return body
+            else:
+                code = response["Error"]["Code"]
+                message = response["Error"]["Message"]
+                req_id = response["RequestId"]
+                raise KsyunSDKException(code, message, req_id)
+        except Exception as e:
+            if isinstance(e, KsyunSDKException):
+                raise
+            else:
+                raise KsyunSDKException(message=str(e))
+
+
     def CreateSandboxInstanceCommit(self, request):
         """创建沙箱镜像提交任务
         :param request: Request instance for CreateSandboxInstanceCommit.
